@@ -8,6 +8,26 @@ Where the data lives, and for how long.
 - **Raw vs derived data** — raw data is what Wikimedia publishes; derived data is what this project makes from it. Wikimedia keeps the raw files, so only the smaller cleaned ones need storing here.
   **Seen in:** the flow in the [design](../design.md).
 
-- **Release asset** — a file attached to a GitHub Release. Each must be under 2 GiB, with no limit on a release's total size. It stays until someone deletes it.
-  **Seen in:** the planned home of the daily Parquet files in the [design](../design.md).
-  **Read more:** [GitHub: About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+- **Object storage** — a service that keeps whole files under a name, and lets programs save and fetch them over the internet. Amazon S3 is the best known.
+  **Seen in:** the R2 bucket in `storage.py`.
+  **Read more:** [Cloudflare: R2](https://developers.cloudflare.com/r2/)
+
+- **Bucket** — a named container for files in object storage.
+  **Seen in:** `R2_BUCKET` in `storage.py`.
+
+- **Key** — a file's full name in a bucket, such as `daily_views/2026-12-24.parquet`. The `/` is only part of the name; there are no real folders. Saving to the same key again replaces the file.
+  **Seen in:** `day_key` in `storage.py`.
+
+- **S3-compatible** — accepts the same requests as Amazon S3, so S3 tools work once they are pointed at a different address.
+  **Seen in:** `endpoint_url` in `make_client`, which lets `boto3` talk to R2.
+  **Read more:** [Cloudflare: boto3](https://developers.cloudflare.com/r2/examples/aws/boto3/)
+
+- **Environment variable** — a value given to a program from outside its code. Passwords and keys go here so that they never end up in git.
+  **Seen in:** `os.environ["R2_BUCKET"]` in `storage.py`.
+
+- **Least privilege** — giving a key only the access it needs, so a leak does less harm.
+  **Seen in:** the R2 token, which can only read and write files in one bucket.
+
+- **Pagination** — getting a long list in parts. S3 returns at most 1,000 names at a time, and a paginator asks for the next part until there are none left.
+  **Seen in:** `list_days` in `storage.py`.
+  **Read more:** [boto3: paginators](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/paginators.html)

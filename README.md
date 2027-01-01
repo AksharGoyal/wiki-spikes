@@ -4,7 +4,7 @@ A data pipeline, in progress, that will find the English Wikipedia articles gett
 
 ## Status
 
-Step one: download one day of pageviews and measure how long it takes. The cleaning, storage, SQL models, schedule and chart described in the [design](docs/design.md) are not built yet.
+Working: downloading a day of pageviews, rejecting bad rows, and saving the cleaned views as a Parquet file. The cloud storage, SQL models, schedule and chart described in the [design](docs/design.md) are not built yet.
 
 ## Development
 
@@ -14,7 +14,7 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.13 or newer.
 uv sync
 ```
 
-Run the examples in the docstrings:
+Run the tests, including the examples in the docstrings:
 
 ```bash
 uv run pytest
