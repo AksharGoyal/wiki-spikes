@@ -30,7 +30,7 @@ Getting one large file from Wikimedia without filling memory or trusting half a 
   **Read more:** [Python: perf_counter](https://docs.python.org/3/library/time.html#time.perf_counter)
 
 - **Workflow input** — a value typed in when starting a GitHub Actions workflow by hand. Pass it to the shell through an environment variable, so its text can't be run as a command.
-  **Seen in:** the `day` input in `time-download.yml`.
+  **Seen in:** the `days` input in `daily.yml`.
   **Read more:** [GitHub: secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 
 - **Write buffer** — Python collects small writes in memory and sends them to disk in batches. Closing the file sends whatever is left, so its size on disk is only reliable after that.
