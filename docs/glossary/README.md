@@ -1,0 +1,10 @@
+# Glossary
+
+Plain-language explanations of the terms used in this project. No prior knowledge assumed. Each entry says what the thing is, why you would care, and **Seen in:** where to find it in this repo. Some also have a **Read more:** link to a good source.
+
+## Topics
+
+- [Spikes](spikes.md) — what the project looks for, and what it compares against.
+- [Downloading](downloading.md) — getting one large file safely: streaming, size checks, temporary names and timing.
+- [Clean code](clean-code.md) — docstrings, doctests, pure functions and other habits that keep the code easy to change.
+- [Running the code](running.md) — starting scripts, passing values in and checking workflow files.

@@ -1,0 +1,70 @@
+# Design: wiki-spikes
+
+## Question
+
+Which English Wikipedia articles got far more views than usual yesterday?
+
+Wikipedia already publishes a most-viewed list. This project adds a comparison with each article's normal level.
+
+## Source
+
+Wikimedia's daily `pageview_complete` user file, which separates out detected bots. It is released under CC0.
+
+- About 440–500 MB compressed per day (files from December 2026)
+- Usually available between 03:00 and 04:30 UTC the next day
+- Wikimedia requires an identifying User-Agent and allows three connections per IP address
+
+## Schedule
+
+Daily at 07:17 UTC on GitHub Actions. Each run also fills any missing day from the past week.
+
+## Flow
+
+1. **Fetch:** download one day's file to the temporary runner. Wikimedia keeps the original, so no raw copy is stored.
+2. **Clean (Polars):** keep English Wikipedia, add up desktop, mobile web and app views, then keep articles with at least 100 views.
+3. **Store:** one Parquet file per day in GitHub Releases.
+4. **Model (DuckDB and dbt):** compare each article's views with its median over the previous 28 days.
+5. **Publish:** a small JSON file on GitHub Pages.
+
+## Tables
+
+| Table | One row per |
+|---|---|
+| `stg_daily_views` | article per day |
+| `fct_article_spikes` | article per day, with baseline and ratio |
+| `mart_top_spikes` | the 10 biggest spikes per day, minimum 10,000 views |
+
+## Validation
+
+- **Bad rows:** set aside with a reason. The run fails if they exceed 1%.
+- **Bad files:** the run fails if the file is cut short or its row count is far from recent days.
+- **dbt tests:** article and day are unique, views are at least 100, and no days are missing from the baseline.
+
+## Re-runs and failures
+
+- **Re-run:** replaces that day's file, so nothing is duplicated.
+- **Late file:** the next run picks it up. The run fails if a day is more than 48 hours late.
+- **Any failure:** the last good chart stays up with its date showing, and the Actions run is marked failed.
+- **First 28 days:** loaded by a manual backfill job, a few days at a time.
+
+## Chart
+
+Yesterday's 10 biggest spikes as bars, with a 28-day line for the selected article.
+
+A small, documented exclusion list removes adult pages and non-articles such as `Main_Page`.
+
+## Alternative considered
+
+Wikipedia's pageview API is simpler, but its daily list only covers top articles. It would miss the normal history of a page that suddenly spikes.
+
+## Limits
+
+- An article missing from a day had fewer than 100 views, not zero.
+- Bot filtering is not perfect.
+- The chart shows what spiked, not why.
+
+## To confirm
+
+- Download and processing time for a full file on a GitHub runner. A download on a home connection took 128 seconds for 486 MB.
+- Rows per day. Samples from one day suggest about 11 million English Wikipedia rows, falling to about 240,000 after cleaning.
+- Whether the daily commit of the chart data counts as repository activity. GitHub disables schedules in public repositories after 60 days without any.

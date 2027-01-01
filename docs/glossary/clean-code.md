@@ -1,0 +1,27 @@
+# Clean code
+
+Habits that make the code easier to read, test and change.
+
+- **Docstring** — the text at the top of a file or function that says what it is for. Type hints already show what goes in and out, so it covers what they can't, such as which errors are raised.
+  **Seen in:** every function in `fetch.py`.
+  **Read more:** [PEP 257](https://peps.python.org/pep-0257/)
+
+- **Doctest** — an example in a docstring that also runs as a test. It suits functions that only turn inputs into outputs. `download_day` has none, because it would fetch nearly 500 MB each time.
+  **Seen in:** the `>>>` lines in `build_url`.
+  **Read more:** [Python: doctest](https://docs.python.org/3/library/doctest.html)
+
+- **Precondition** — something that must already be true when a function is called. The caller is responsible for it; the function doesn't check.
+  **Seen in:** the `Preconditions:` list in `download_day`.
+
+- **Pure function** — its result depends only on its inputs, and it changes nothing else. It needs no network or files to test.
+  **Seen in:** `build_url` and `describe_download` in `fetch.py`.
+
+- **Functional core, imperative shell** — keep decisions in pure functions, and keep network, files and clock in a thin layer around them.
+  **Seen in:** `main` reads the clock, then hands plain numbers to `describe_download`.
+
+- **Parse at the edge** — turn outside text into a proper type once, as it comes in. The rest of the code then receives a real `date` and never has to check a string.
+  **Seen in:** the `day` argument in `main`.
+
+- **Context manager (`with`)** — closes a file or connection when the block ends, even if an error stops it halfway.
+  **Seen in:** the streaming request and the output file in `download_day`.
+  **Read more:** [Python: with statement](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement)
