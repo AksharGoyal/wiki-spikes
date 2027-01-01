@@ -3,11 +3,11 @@
 How the scripts and checks are started, on your machine and on GitHub.
 
 - **`python -m`** — runs a module by its import name, wherever its file is. `uv run fetch.py` fails from the repo's top folder because the file is inside `src/wiki_spikes/`.
-  **Seen in:** the last step of `time-download.yml`.
+  **Seen in:** the last step of `daily.yml`.
   **Read more:** [Python: -m](https://docs.python.org/3/using/cmdline.html#cmdoption-m)
 
-- **Quoting a variable (`"$DAY"`)** — keeps the value as one argument, even if it contains spaces.
-  **Seen in:** the last step of `time-download.yml`.
+- **Quoting a variable (`"$DAYS"`)** — keeps the value as one argument, even if it contains spaces.
+  **Seen in:** the last step of `daily.yml`.
 
 - **actionlint** — a tool that checks GitHub workflow files for mistakes before you push them.
   **Read more:** [actionlint](https://github.com/rhysd/actionlint)
@@ -49,7 +49,7 @@ How the scripts and checks are started, on your machine and on GitHub.
   **Read more:** [GitHub: concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
 
 - **Backfill** — loading past days that were never collected, usually once, when a pipeline starts.
-  **Seen in:** running `daily.yml` by hand with 28 days.
+  **Seen in:** running `daily.yml` by hand with 29 days.
 
 - **Dependabot** — GitHub's tool that warns about libraries with known security problems, and opens pull requests to update old ones.
   **Seen in:** `.github/dependabot.yml`, which checks once a week.

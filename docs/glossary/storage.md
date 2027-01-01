@@ -3,7 +3,7 @@
 Where the data lives, and for how long.
 
 - **Runner** — the temporary GitHub machine that runs a job. Everything on it is deleted when the job ends.
-  **Seen in:** `runs-on: ubuntu-latest` in `time-download.yml`.
+  **Seen in:** `runs-on: ubuntu-latest` in `daily.yml`.
 
 - **Raw vs derived data** — raw data is what Wikimedia publishes; derived data is what this project makes from it. Wikimedia keeps the raw files, so only the smaller cleaned ones need storing here.
   **Seen in:** the flow in the [design](../design.md).

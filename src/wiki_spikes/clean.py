@@ -82,7 +82,7 @@ def clean_day(raw_path: Path, parquet_path: Path) -> None:
 
     daily_views.write_parquet(parquet_path)
     print(f"Rejected {rejected.height:,} of {total:,} rows")
-    print(f"Saved {daily_views.height:,} articles to {parquet_path}")
+    print(f"Kept {daily_views.height:,} articles")
 
 
 def main() -> None:
@@ -98,6 +98,7 @@ def main() -> None:
     parquet_path = data_dir / f"views-{args.day}.parquet"
 
     clean_day(raw_path, parquet_path)
+    print(f"Saved {parquet_path}")
 
 
 if __name__ == "__main__":
