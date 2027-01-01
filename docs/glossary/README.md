@@ -7,6 +7,7 @@ Plain-language explanations of the terms used in this project. No prior knowledg
 - [Spikes](spikes.md) — what the project looks for, and what it compares against.
 - [Downloading](downloading.md) — getting one large file safely: streaming, size checks, temporary names and timing.
 - [Cleaning](cleaning.md) — turning the raw file into a small table with Polars.
+- [Validation](validation.md) — setting bad rows aside, and stopping when there are too many.
 - [Storage](storage.md) — what is temporary, what is kept, and where.
 - [Clean code](clean-code.md) — docstrings, doctests, pure functions and other habits that keep the code easy to change.
 - [Testing](testing.md) — how the tests are built, and how they protect `main`.
