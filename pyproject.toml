@@ -31,4 +31,4 @@ extend-select = ["D100", "D103"]
 
 [tool.pytest.ini_options]
 addopts = "--doctest-modules"
-testpaths = ["src"]
+testpaths = ["src", "tests"]

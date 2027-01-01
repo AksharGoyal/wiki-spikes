@@ -9,4 +9,5 @@ Plain-language explanations of the terms used in this project. No prior knowledg
 - [Cleaning](cleaning.md) — turning the raw file into a small table with Polars.
 - [Storage](storage.md) — what is temporary, what is kept, and where.
 - [Clean code](clean-code.md) — docstrings, doctests, pure functions and other habits that keep the code easy to change.
+- [Testing](testing.md) — how the tests are built, and how they protect `main`.
 - [Running the code](running.md) — starting scripts, passing values in and checking workflow files.
