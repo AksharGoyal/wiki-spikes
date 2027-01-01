@@ -63,8 +63,11 @@ Wikipedia's pageview API is simpler, but its daily list only covers top articles
 - Bot filtering is not perfect.
 - The chart shows what spiked, not why.
 
+## Measured
+
+- **Download:** 531 MB took 106 seconds on a GitHub runner.
+- **Rows:** 12.0 million English Wikipedia rows on 24 December 2026, falling to about 228,000 articles after cleaning, or 2.2 MB as Parquet.
+
 ## To confirm
 
-- Download and processing time for a full file on a GitHub runner. A download on a home connection took 128 seconds for 486 MB.
-- Rows per day. Samples from one day suggest about 11 million English Wikipedia rows, falling to about 240,000 after cleaning.
 - Whether the daily commit of the chart data counts as repository activity. GitHub disables schedules in public repositories after 60 days without any.
