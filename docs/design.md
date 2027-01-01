@@ -22,7 +22,7 @@ Daily at 07:17 UTC on GitHub Actions. Each run also fills any missing day from t
 
 1. **Fetch:** download one day's file to the temporary runner. Wikimedia keeps the original, so no raw copy is stored.
 2. **Clean (Polars):** keep English Wikipedia, add up desktop, mobile web and app views, then keep articles with at least 100 views.
-3. **Store:** one Parquet file per day in GitHub Releases.
+3. **Store:** one Parquet file per day in a private Cloudflare R2 bucket.
 4. **Model (DuckDB and dbt):** compare each article's views with its median over the previous 28 days.
 5. **Publish:** a small JSON file on GitHub Pages.
 
@@ -53,9 +53,15 @@ Yesterday's 10 biggest spikes as bars, with a 28-day line for the selected artic
 
 A small, documented exclusion list removes adult pages and non-articles such as `Main_Page`.
 
-## Alternative considered
+## Alternatives considered
 
-Wikipedia's pageview API is simpler, but its daily list only covers top articles. It would miss the normal history of a page that suddenly spikes.
+**Source:** Wikipedia's pageview API is simpler, but its daily list only covers top articles. It would miss the normal history of a page that suddenly spikes.
+
+**Storage:**
+
+- **GitHub Releases:** free and needs no extra keys, but it is meant for software versions, not pipeline data.
+- **GitHub Actions artifacts:** deleted after 90 days at most.
+- **Postgres:** one day takes an estimated 23 MB with an index, against 2.2 MB as Parquet, and nothing here needs a server that is always on.
 
 ## Limits
 
