@@ -28,3 +28,10 @@ How the scripts and checks are started, on your machine and on GitHub.
 
 - **Continuous integration (CI)** — running the format, lint, type and test checks automatically on every pull request, so nobody has to remember to.
   **Seen in:** `checks.yml`.
+
+- **Catch-up run** — a run that looks for every recent day still missing, instead of only doing yesterday. A skipped or failed run is repaired by the next one.
+  **Seen in:** `find_missing_days` in `daily.py`.
+
+- **UTC** — the world's reference time, with no daylight saving. Wikimedia's days start and end in UTC, so "yesterday" is worked out in UTC too.
+  **Seen in:** `main` in `daily.py`.
+  **Read more:** [Python: datetime.now](https://docs.python.org/3/library/datetime.html#datetime.datetime.now)

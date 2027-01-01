@@ -4,7 +4,7 @@ A data pipeline, in progress, that will find the English Wikipedia articles gett
 
 ## Status
 
-Working: downloading a day of pageviews, rejecting bad rows, and saving the cleaned views as a Parquet file. The cloud storage, SQL models, schedule and chart described in the [design](docs/design.md) are not built yet.
+Working: downloading a day of pageviews, rejecting bad rows, and storing the cleaned views in Cloudflare R2 as one Parquet file per day. The SQL models, schedule and chart described in the [design](docs/design.md) are not built yet.
 
 ## Development
 
