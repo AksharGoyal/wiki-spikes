@@ -35,3 +35,18 @@ How the scripts and checks are started, on your machine and on GitHub.
 - **UTC** — the world's reference time, with no daylight saving. Wikimedia's days start and end in UTC, so "yesterday" is worked out in UTC too.
   **Seen in:** `main` in `daily.py`.
   **Read more:** [Python: datetime.now](https://docs.python.org/3/library/datetime.html#datetime.datetime.now)
+
+- **Cron schedule** — five fields that say when a job runs: minute, hour, day of the month, month and day of the week. `*` means every. GitHub reads the time as UTC and may start a little late when it is busy.
+  **Seen in:** `daily.yml`.
+  **Read more:** [crontab.guru](https://crontab.guru/), which turns a schedule into words
+
+- **Repository secret** — a value GitHub stores encrypted and hands to a workflow when it runs. It can't be read back, and it is hidden if it appears in a log.
+  **Seen in:** the R2 keys in `daily.yml`.
+  **Read more:** [GitHub: using secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+
+- **Concurrency group** — runs that share a group name take turns instead of running at the same time.
+  **Seen in:** `daily.yml`, so a manual run and a scheduled one don't do the same work twice.
+  **Read more:** [GitHub: concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
+
+- **Backfill** — loading past days that were never collected, usually once, when a pipeline starts.
+  **Seen in:** running `daily.yml` by hand with 28 days.

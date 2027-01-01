@@ -16,7 +16,7 @@ Wikimedia's daily `pageview_complete` user file, which separates out detected bo
 
 ## Schedule
 
-Daily at 07:17 UTC on GitHub Actions. Each run also fills any missing day from the past week.
+Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from the past week.
 
 ## Flow
 
