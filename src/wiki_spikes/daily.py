@@ -10,7 +10,7 @@ from botocore.client import BaseClient
 
 from wiki_spikes.clean import clean_day
 from wiki_spikes.fetch import download_day
-from wiki_spikes.storage import list_days, make_client, upload_day
+from wiki_spikes.storage import day_key, list_days, make_client, upload_day
 
 
 def find_missing_days(stored: list[date], last_day: date, count: int) -> list[date]:
@@ -39,6 +39,7 @@ def run_day(client: BaseClient, bucket: str, day: date) -> None:
         raw_path = download_day(day, work_dir)
         clean_day(raw_path, parquet_path)
         upload_day(client, bucket, day, parquet_path)
+        print(f"Uploaded {day_key(day)}")
 
 
 def main() -> None:
