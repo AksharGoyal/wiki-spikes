@@ -8,6 +8,8 @@ from pathlib import Path
 
 import polars as pl
 
+from wiki_spikes.validate import add_reason, check_rejected
+
 WIKI = b"en.wikipedia "
 MIN_VIEWS = 100
 SCHEMA = {
@@ -35,7 +37,13 @@ def extract_english(raw_path: Path, text_path: Path) -> None:
 def read_views(text_path: Path) -> pl.LazyFrame:
     """Return the rows of text_path, with the columns in SCHEMA."""
     return pl.scan_csv(
-        text_path, separator=" ", has_header=False, schema=SCHEMA, quote_char=None
+        text_path,
+        separator=" ",
+        has_header=False,
+        schema=SCHEMA,
+        quote_char=None,
+        ignore_errors=True,
+        truncate_ragged_lines=True,
     )
 
 
@@ -70,9 +78,17 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as temp_dir:
         text_path = Path(temp_dir) / "english.txt"
         extract_english(raw_path, text_path)
-        daily_views = sum_views(read_views(text_path), MIN_VIEWS).collect()
+
+        rows = add_reason(read_views(text_path))
+        rejected = rows.filter(pl.col("reason").is_not_null()).collect()
+        total = rows.select(pl.len()).collect().item()
+        check_rejected(rejected.height, total)
+
+        good_rows = rows.filter(pl.col("reason").is_null())
+        daily_views = sum_views(good_rows, MIN_VIEWS).collect()
 
     daily_views.write_parquet(parquet_path)
+    print(f"Rejected {rejected.height:,} of {total:,} rows")
     print(f"Saved {daily_views.height:,} articles to {parquet_path}")
 
 

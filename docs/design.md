@@ -61,6 +61,7 @@ Wikipedia's pageview API is simpler, but its daily list only covers top articles
 
 - An article missing from a day had fewer than 100 views, not zero.
 - Bot filtering is not perfect.
+- Views of misspelled titles and redirects are counted separately from the main article.
 - The chart shows what spiked, not why.
 
 ## Measured
