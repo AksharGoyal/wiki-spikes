@@ -10,3 +10,9 @@ The idea the project is named after.
 
 - **Weekly pattern** — many articles are read more on some weekdays than others. A baseline of 28 days is exactly four weeks, so it holds four of each weekday and none counts extra.
   **Seen in:** the 28-day baseline in the [design](../design.md).
+
+- **Small-number noise** — a ratio jumps easily when the numbers are small. Going from 100 views to 3,000 is 30 times normal, but may be one popular post. Asking for a minimum number of views before ranking keeps these off the chart.
+  **Seen in:** the 10,000-view minimum for `mart_top_spikes` in the [design](../design.md).
+
+- **Floor value** — the smallest value used in place of a missing or tiny one, so that a division always has something sensible to divide by.
+  **Seen in:** missing days counting as 100 views in `fct_article_spikes.sql`.
