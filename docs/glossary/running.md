@@ -50,3 +50,11 @@ How the scripts and checks are started, on your machine and on GitHub.
 
 - **Backfill** — loading past days that were never collected, usually once, when a pipeline starts.
   **Seen in:** running `daily.yml` by hand with 28 days.
+
+- **Dependabot** — GitHub's tool that warns about libraries with known security problems, and opens pull requests to update old ones.
+  **Seen in:** `.github/dependabot.yml`, which checks once a week.
+  **Read more:** [GitHub: Dependabot](https://docs.github.com/en/code-security/getting-started/dependabot-quickstart-guide)
+
+- **CodeQL** — GitHub's tool that reads the code itself and looks for security mistakes.
+  **Seen in:** the repository's code scanning setting.
+  **Read more:** [GitHub: CodeQL](https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql)
