@@ -58,3 +58,7 @@ How the scripts and checks are started, on your machine and on GitHub.
 - **CodeQL** — GitHub's tool that reads the code itself and looks for security mistakes.
   **Seen in:** the repository's code scanning setting.
   **Read more:** [GitHub: CodeQL](https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql)
+
+- **Output buffering** — when its output isn't going to a terminal, Python collects printed lines and sends them in batches. In a GitHub log, that can look like nothing is happening. `PYTHONUNBUFFERED=1` turns it off.
+  **Seen in:** `daily.yml`.
+  **Read more:** [Python: PYTHONUNBUFFERED](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONUNBUFFERED)

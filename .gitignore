@@ -14,3 +14,8 @@ wheels/
 
 # Downloaded data
 data/
+
+# dbt output
+dbt/target/
+dbt/logs/
+logs/
