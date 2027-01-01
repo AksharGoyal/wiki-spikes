@@ -19,3 +19,12 @@ How the scripts and checks are started, on your machine and on GitHub.
 - **`mkdir(exist_ok=True)`** — creates a folder, and does nothing if it is already there, so the script can be run again safely.
   **Seen in:** `main` in `fetch.py`.
   **Read more:** [Python: Path.mkdir](https://docs.python.org/3/library/pathlib.html#pathlib.Path.mkdir)
+
+- **Branch** — a separate line of work. Changes stay there until they are checked, so `main` always holds a version that works.
+  **Read more:** [GitHub: About branches](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches)
+
+- **Pull request (PR)** — a request to merge a branch into `main`. It shows the exact changes, runs the checks, and is the moment to review your own work.
+  **Read more:** [GitHub: About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
+
+- **Continuous integration (CI)** — running the format, lint, type and test checks automatically on every pull request, so nobody has to remember to.
+  **Seen in:** `checks.yml`.
