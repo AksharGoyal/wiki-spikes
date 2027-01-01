@@ -1,0 +1,43 @@
+name: Daily
+
+on:
+  schedule:
+    # 07:00 UTC (12:30 IST). Wikimedia's file is usually ready by 04:30 UTC.
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: How many days back to check
+        default: 7
+        type: number
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --locked --no-dev
+
+      - name: Store missing days
+        env:
+          DAYS: ${{ inputs.days || 7 }}
+          R2_BUCKET: wiki-spikes
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: uv run --no-dev python -m wiki_spikes.daily --days "$DAYS"
