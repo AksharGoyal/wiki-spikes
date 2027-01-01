@@ -1,0 +1,17 @@
+wiki_spikes:
+  target: r2
+  outputs:
+    # Reads the real files from R2
+    r2:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'data/wiki_spikes.duckdb') }}"
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('AWS_ACCESS_KEY_ID', '') }}"
+          secret: "{{ env_var('AWS_SECRET_ACCESS_KEY', '') }}"
+          endpoint: "{{ env_var('R2_ENDPOINT', '') | replace('https://', '') }}"
+          region: auto
+    # Reads made-up files from disk, for the tests
+    local:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'data/wiki_spikes.duckdb') }}"

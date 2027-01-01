@@ -1,0 +1,13 @@
+name: wiki_spikes
+version: "1.0.0"
+profile: wiki_spikes
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  wiki_spikes:
+    +materialized: table
+
+vars:
+  views_path: s3://wiki-spikes/daily_views/*.parquet

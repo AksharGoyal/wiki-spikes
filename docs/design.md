@@ -65,7 +65,7 @@ A small, documented exclusion list removes adult pages and non-articles such as 
 
 ## Limits
 
-- An article missing from a day had fewer than 100 views, not zero.
+- An article missing from a day had fewer than 100 views. The baseline counts that day as 100, so the ratio for a little-read article is a low estimate.
 - Bot filtering is not perfect.
 - Views of misspelled titles and redirects are counted separately from the main article.
 - The chart shows what spiked, not why.
