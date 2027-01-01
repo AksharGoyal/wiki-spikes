@@ -63,18 +63,11 @@ def sum_views(views: pl.LazyFrame, min_views: int) -> pl.LazyFrame:
     )
 
 
-def main() -> None:
-    """Clean the day given on the command line and save it as a Parquet file."""
-    parser = argparse.ArgumentParser(description="Clean one day of pageviews.")
-    parser.add_argument(
-        "day", type=date.fromisoformat, help="day to clean, as YYYY-MM-DD"
-    )
-    args = parser.parse_args()
+def clean_day(raw_path: Path, parquet_path: Path) -> None:
+    """Clean raw_path and save its English Wikipedia views as parquet_path.
 
-    data_dir = Path("data")
-    raw_path = data_dir / f"pageviews-{args.day:%Y%m%d}-user.bz2"
-    parquet_path = data_dir / f"views-{args.day}.parquet"
-
+    Raise ValueError, and save nothing, if too many rows are bad.
+    """
     with tempfile.TemporaryDirectory() as temp_dir:
         text_path = Path(temp_dir) / "english.txt"
         extract_english(raw_path, text_path)
@@ -90,6 +83,21 @@ def main() -> None:
     daily_views.write_parquet(parquet_path)
     print(f"Rejected {rejected.height:,} of {total:,} rows")
     print(f"Saved {daily_views.height:,} articles to {parquet_path}")
+
+
+def main() -> None:
+    """Clean the day given on the command line and save it as a Parquet file."""
+    parser = argparse.ArgumentParser(description="Clean one day of pageviews.")
+    parser.add_argument(
+        "day", type=date.fromisoformat, help="day to clean, as YYYY-MM-DD"
+    )
+    args = parser.parse_args()
+
+    data_dir = Path("data")
+    raw_path = data_dir / f"pageviews-{args.day:%Y%m%d}-user.bz2"
+    parquet_path = data_dir / f"views-{args.day}.parquet"
+
+    clean_day(raw_path, parquet_path)
 
 
 if __name__ == "__main__":

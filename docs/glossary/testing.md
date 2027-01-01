@@ -23,16 +23,20 @@ Small, fast checks that the code does what it says.
   **Seen in:** `test_clean.py`, while working out why a check failed.
 
 - **Fixture** — a function that prepares something a test needs. A test asks for it by using its name as a parameter.
-  **Seen in:** `client` in `test_storage.py`, which gives each test an empty bucket.
+  **Seen in:** `bucket` in `conftest.py`, which gives each test an empty bucket.
   **Read more:** [pytest: fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html)
 
 - **Fake service** — a stand-in that behaves like the real one, so tests need no account, keys or internet.
-  **Seen in:** `mock_aws` in `test_storage.py`, which imitates S3 in memory.
+  **Seen in:** `mock_aws` in `conftest.py`, which imitates S3 in memory.
   **Read more:** [Moto: getting started](https://docs.getmoto.org/en/latest/docs/getting_started.html)
 
 - **`conftest.py`** — a file whose fixtures every test in the same folder can use without importing them. It helps once two or more test files need the same fixture.
-  **Seen in:** not used yet, because only `test_storage.py` needs the `client` fixture.
+  **Seen in:** `client` and `bucket`, used by `test_storage.py` and `test_daily.py`.
   **Read more:** [pytest: sharing fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html#scope-sharing-fixtures-across-classes-modules-packages-or-session)
 
 - **In-memory** — kept only in the running program's memory, not on disk or the internet. It disappears when the program stops.
   **Seen in:** the fake bucket in `test_storage.py`, which is gone as soon as each test ends.
+
+- **Monkeypatch** — pytest's way to replace something for one test and put it back afterwards, such as a function, a setting or the typed command.
+  **Seen in:** `test_daily.py`, which swaps the 500 MB download for a tiny file.
+  **Read more:** [pytest: monkeypatch](https://docs.pytest.org/en/stable/how-to/monkeypatch.html)

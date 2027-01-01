@@ -25,3 +25,6 @@ Habits that make the code easier to read, test and change.
 - **Context manager (`with`)** — closes a file or connection when the block ends, even if an error stops it halfway.
   **Seen in:** the streaming request and the output file in `download_day`.
   **Read more:** [Python: with statement](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement)
+
+- **Extract a function** — moving code out of a longer function and giving it a name, so it can be reused and tested on its own.
+  **Seen in:** `clean_day` in `clean.py`, which both `main` and `daily.py` can call.
