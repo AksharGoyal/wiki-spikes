@@ -14,17 +14,17 @@ Habits that make the code easier to read, test and change.
   **Seen in:** the `Preconditions:` list in `download_day`.
 
 - **Pure function** — its result depends only on its inputs, and it changes nothing else. It needs no network or files to test.
-  **Seen in:** `build_url` and `describe_download` in `fetch.py`.
+  **Seen in:** `build_url` in `fetch.py` and `find_missing_days` in `daily.py`.
 
 - **Functional core, imperative shell** — keep decisions in pure functions, and keep network, files and clock in a thin layer around them.
-  **Seen in:** `main` reads the clock, then hands plain numbers to `describe_download`.
+  **Seen in:** `main` in `daily.py` reads the clock and the bucket, then hands plain values to `find_missing_days`.
 
-- **Parse at the edge** — turn outside text into a proper type once, as it comes in. The rest of the code then receives a real `date` and never has to check a string.
-  **Seen in:** the `day` argument in `main`.
+- **Parse at the edge** — turn outside text into a proper type once, as it comes in. The rest of the code then receives a real value, such as a `date`, and never has to check a string.
+  **Seen in:** `list_days` in `storage.py`, which turns file names into dates.
 
 - **Context manager (`with`)** — closes a file or connection when the block ends, even if an error stops it halfway.
   **Seen in:** the streaming request and the output file in `download_day`.
   **Read more:** [Python: with statement](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement)
 
 - **Extract a function** — moving code out of a longer function and giving it a name, so it can be reused and tested on its own.
-  **Seen in:** `clean_day` in `clean.py`, which both `main` and `daily.py` can call.
+  **Seen in:** `clean_day` in `clean.py`, which `run_day` and the tests both call.

@@ -31,3 +31,9 @@ Where the data lives, and for how long.
 - **Pagination** — getting a long list in parts. S3 returns at most 1,000 names at a time, and a paginator asks for the next part until there are none left.
   **Seen in:** `list_days` in `storage.py`.
   **Read more:** [boto3: paginators](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/paginators.html)
+
+- **Retention** — how long data is kept before it is deleted. Keep enough for the job plus some margin, and check that anything deleted could be made again.
+  **Seen in:** the 60-day rule on the R2 bucket, for a baseline that needs 31 days.
+
+- **Lifecycle rule** — a bucket setting that deletes files once they reach a certain age, with no code to run.
+  **Read more:** [Cloudflare: object lifecycles](https://developers.cloudflare.com/r2/buckets/object-lifecycles/)

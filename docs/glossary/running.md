@@ -12,13 +12,9 @@ How the scripts and checks are started, on your machine and on GitHub.
 - **actionlint** — a tool that checks GitHub workflow files for mistakes before you push them.
   **Read more:** [actionlint](https://github.com/rhysd/actionlint)
 
-- **`argparse`** — Python's built-in way to read values typed after a command. `type=` names a function that converts the text, so a badly written date stops the script with a clear message before any work starts.
-  **Seen in:** the `day` argument in `main` in `fetch.py`.
+- **`argparse`** — Python's built-in way to read values typed after a command. `type=` names a function that converts the text, so a value that is not a number stops the script with a clear message before any work starts.
+  **Seen in:** the `--days` argument in `daily.py`.
   **Read more:** [Python: argparse type](https://docs.python.org/3/library/argparse.html#type)
-
-- **`mkdir(exist_ok=True)`** — creates a folder, and does nothing if it is already there, so the script can be run again safely.
-  **Seen in:** `main` in `fetch.py`.
-  **Read more:** [Python: Path.mkdir](https://docs.python.org/3/library/pathlib.html#pathlib.Path.mkdir)
 
 - **Branch** — a separate line of work. Changes stay there until they are checked, so `main` always holds a version that works.
   **Read more:** [GitHub: About branches](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches)
@@ -49,7 +45,7 @@ How the scripts and checks are started, on your machine and on GitHub.
   **Read more:** [GitHub: concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
 
 - **Backfill** — loading past days that were never collected, usually once, when a pipeline starts.
-  **Seen in:** running `daily.yml` by hand with 29 days.
+  **Seen in:** running `daily.yml` by hand with more days than usual.
 
 - **Dependabot** — GitHub's tool that warns about libraries with known security problems, and opens pull requests to update old ones.
   **Seen in:** `.github/dependabot.yml`, which checks once a week.

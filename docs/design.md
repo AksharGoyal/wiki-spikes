@@ -22,8 +22,8 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 
 1. **Fetch:** download one day's file to the temporary runner. Wikimedia keeps the original, so no raw copy is stored.
 2. **Clean (Polars):** keep English Wikipedia, add up desktop, mobile web and app views, then keep articles with at least 100 views.
-3. **Store:** one Parquet file per day in a private Cloudflare R2 bucket.
-4. **Model (DuckDB and dbt):** compare each article's views with its median over the previous 28 days.
+3. **Store:** one Parquet file per day in a private Cloudflare R2 bucket. Files are deleted after 60 days, because the baseline only needs 31. An older day can be loaded again from Wikimedia.
+4. **Model (DuckDB and dbt):** compare each article's views with its median over the previous 31 days.
 5. **Publish:** a small JSON file on GitHub Pages.
 
 ## Tables
@@ -45,11 +45,11 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 - **Re-run:** replaces that day's file, so nothing is duplicated.
 - **Late file:** the next run picks it up. The run fails if a day is more than 48 hours late.
 - **Any failure:** the last good chart stays up with its date showing, and the Actions run is marked failed.
-- **First 28 days:** loaded by a manual backfill job, a few days at a time.
+- **First 31 days:** loaded by a manual backfill job, a few days at a time.
 
 ## Chart
 
-Yesterday's 10 biggest spikes as bars, with a 28-day line for the selected article.
+Yesterday's 10 biggest spikes as bars, with a 31-day line for the selected article.
 
 A small, documented exclusion list removes adult pages and non-articles such as `Main_Page`.
 

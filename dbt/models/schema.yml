@@ -9,3 +9,7 @@ models:
     columns:
       - name: baseline
         data_tests: [not_null]
+  - name: mart_top_spikes
+    columns:
+      - name: rank
+        data_tests: [not_null]
