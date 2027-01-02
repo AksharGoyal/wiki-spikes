@@ -13,6 +13,7 @@ dependencies = [
     "duckdb>=2.0.1",
     "httpx>=0.29.0",
     "polars>=2.2.0",
+    "tenacity>=9.2.1",
 ]
 
 [build-system]
