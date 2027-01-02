@@ -58,3 +58,14 @@ How the scripts and checks are started, on your machine and on GitHub.
 - **Output buffering** — when its output isn't going to a terminal, Python collects printed lines and sends them in batches. In a GitHub log, that can look like nothing is happening. `PYTHONUNBUFFERED=1` turns it off.
   **Seen in:** `daily.yml`.
   **Read more:** [Python: PYTHONUNBUFFERED](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONUNBUFFERED)
+
+- **GitHub Pages** — free hosting for plain files: HTML, CSS, JavaScript and data. Nothing runs on the server, so the daily job prepares everything first.
+  **Seen in:** the `publish` job in `daily.yml`.
+  **Read more:** [GitHub: publishing with a workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+- **`needs`** — makes a job wait for another one, and skips it if that one fails. If the data is bad, nothing is published and the last good page stays up.
+  **Seen in:** the `publish` job in `daily.yml`.
+  **Read more:** [GitHub: jobs that depend on others](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)
+
+- **Least privilege** — give each job only the access it uses. `publish` may change the site but has no R2 keys, and `store` has the keys but can't change the site.
+  **Seen in:** `permissions` in `daily.yml`.
