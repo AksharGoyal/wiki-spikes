@@ -10,7 +10,7 @@ Wikipedia already publishes a most-viewed list. This project adds a comparison w
 
 Wikimedia's daily `pageview_complete` user file, which separates out detected bots. It is released under CC0.
 
-- About 440–500 MB compressed per day (files from December 2026)
+- About 440–530 MB compressed per day (files from December 2026)
 - Usually available between 03:00 and 04:30 UTC the next day
 - Wikimedia requires an identifying User-Agent and allows three connections per IP address
 
@@ -31,14 +31,14 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 | Table | One row per |
 |---|---|
 | `stg_daily_views` | article per day |
-| `fct_article_spikes` | article per day, with baseline and ratio |
+| `fct_article_spikes` | article per day, with baseline, ratio and extra views |
 | `mart_top_spikes` | the 10 biggest spikes per day by ratio and by extra views, minimum 10,000 views |
 
 ## Validation
 
 - **Bad rows:** set aside with a reason. The run fails if they exceed 1%.
-- **Bad files:** the run fails if the file is cut short or its row count is far from recent days.
-- **dbt tests:** article and day are unique, views are at least 100, and no days are missing from the baseline.
+- **Bad files:** the run fails if the file is cut short or has no English Wikipedia rows.
+- **dbt tests:** each article appears once per day, key columns are never empty, and the newest day has a complete baseline.
 
 ## Re-runs and failures
 
