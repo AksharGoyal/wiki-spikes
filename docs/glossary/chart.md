@@ -15,3 +15,15 @@ How the web page reads the data and draws it.
 
 - **`python -m http.server`** — a small web server for trying a page on your own computer. Browsers block `fetch` on a page opened straight from a file.
   **Read more:** [Python: http.server](https://docs.python.org/3/library/http.server.html)
+
+- **`async` and `await`** — `await` pauses a function until an answer arrives, while the rest of the page keeps working. Only an `async` function can use it.
+  **Seen in:** `loadSummary` in `chart.js`.
+  **Read more:** [MDN: async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
+
+- **Race condition** — when the result depends on which of two things finishes first. If you choose two articles quickly, the first one's text can arrive last and replace the right one.
+  **Seen in:** `showSummary` in `chart.js`, which checks that the article is still the chosen one.
+  **Read more:** [Wikipedia: race condition](https://en.wikipedia.org/wiki/Race_condition)
+
+- **Graceful degradation** — when an extra part fails, the main part keeps working.
+  **Seen in:** the summary stays empty if Wikipedia can't be reached, and the charts are still drawn.
+  **Read more:** [MDN: graceful degradation](https://developer.mozilla.org/en-US/docs/Glossary/Graceful_degradation)
