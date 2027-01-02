@@ -17,8 +17,8 @@
   <p id="error" role="alert" hidden></p>
 
   <section aria-labelledby="bars-title">
-    <h2 id="bars-title">How many times the normal views</h2>
-    <p class="muted">Normal is the article's median daily views over the previous 31 days. Choose an article to see its history.</p>
+    <h2 id="bars-title">Views compared with normal</h2>
+    <p class="muted">100× means 100 times the article's normal daily views. Normal is the median of the previous 31 days, counting any day under 100 views as 100. Choose an article to see its history.</p>
     <ol id="bars"></ol>
   </section>
 
@@ -27,11 +27,13 @@
     <p class="muted"><span id="line-summary"></span> <a id="article-link">Open the article</a></p>
     <div id="line-chart"></div>
     <details>
-      <summary>Show as a table</summary>
+      <summary>Views for each day</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Views for each day">
       <table>
         <thead><tr><th scope="col">Day</th><th scope="col">Views</th></tr></thead>
         <tbody id="line-table"></tbody>
       </table>
+      </div>
     </details>
   </section>
 
