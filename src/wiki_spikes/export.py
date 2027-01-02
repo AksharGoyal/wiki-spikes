@@ -47,9 +47,9 @@ def build_chart(connection: duckdb.DuckDBPyConnection) -> dict:
     days = last_days(newest, CHART_DAYS)
     rows = connection.execute(
         """
-        select title, views, baseline, ratio
+        select title, views, baseline, ratio, extra_views, rank, extra_rank
         from mart_top_spikes
-        where day = ? and rank <= 10
+        where day = ?
         order by rank
         """,
         [newest],
@@ -62,9 +62,12 @@ def build_chart(connection: duckdb.DuckDBPyConnection) -> dict:
                 "views": views,
                 "baseline": baseline,
                 "ratio": ratio,
+                "extra_views": extra_views,
+                "rank": rank,
+                "extra_rank": extra_rank,
                 "history": views_by_day(connection, title, days),
             }
-            for title, views, baseline, ratio in rows
+            for title, views, baseline, ratio, extra_views, rank, extra_rank in rows
         ],
     }
 
