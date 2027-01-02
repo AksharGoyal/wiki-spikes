@@ -50,3 +50,11 @@ Turning the stored daily files into an answer, using SQL.
 - **Namespace** — the part before the colon in titles such as `Special:Search`, which marks pages that aren't articles. Some real titles contain a colon too, so only known namespaces are left out.
   **Seen in:** `mart_top_spikes.sql`.
   **Read more:** [Wikipedia: namespaces](https://en.wikipedia.org/wiki/Wikipedia:Namespace)
+
+- **JSON** — a plain-text format for lists and named values that web pages can read directly. It has no date type, so dates are written as text.
+  **Seen in:** `export.py`, which writes the chart's file.
+  **Read more:** [Python: json](https://docs.python.org/3/library/json.html)
+
+- **Query parameter (`?`)** — a gap in a query that the database fills with a value. A title containing a quote, such as `New_Year's_Eve`, then can't break the query or be run as SQL.
+  **Seen in:** `views_by_day` in `export.py`.
+  **Read more:** [DuckDB: prepared statements](https://duckdb.org/docs/stable/sql/query_syntax/prepared_statements)
