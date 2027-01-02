@@ -45,7 +45,7 @@ jobs:
       - name: Export the chart's data
         run: uv run --no-dev python -m wiki_spikes.export
 
-      - name: Save the page for the deploy job
+      - name: Save the data for the deploy job
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public

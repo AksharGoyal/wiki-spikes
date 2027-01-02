@@ -1,54 +1,22 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The 10 English Wikipedia articles whose views rose the most above normal, updated daily.">
-<title>wiki-spikes</title>
-<link rel="icon" href="https://akshargoyal.github.io/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="chart.js" type="module"></script>
-</head>
-<body>
-<main>
-  <h1>Wikipedia's biggest spikes</h1>
-  <p class="muted">The 10 English articles whose views rose the most above normal on
-    <strong id="newest-day">…</strong> (UTC).</p>
-  <p id="outdated" hidden>This data is older than usual, because a daily update is late or failed.</p>
-  <p id="error" role="alert" hidden></p>
-
-  <section aria-labelledby="bars-title">
-    <h2 id="bars-title">Views compared with normal</h2>
-    <fieldset id="rankings">
-      <legend>Rank by</legend>
-      <label><input type="radio" name="ranking" value="ratio" checked> Ratio to normal</label>
-      <label><input type="radio" name="ranking" value="extra"> Extra views</label>
-    </fieldset>
-    <p class="muted"><span id="ranking-help"></span> Normal is the median of the previous 31 days, counting any day under 100 views as 100. Choose an article to see its history.</p>
-    <ol id="bars"></ol>
-  </section>
-
-  <section aria-labelledby="line-title">
-    <h2 id="line-title"></h2>
-    <p class="muted"><span id="line-summary"></span> <a id="article-link">Open the article</a></p>
-    <p id="summary"></p>
-    <div id="line-chart"></div>
-    <details>
-      <summary>Views for each day</summary>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Views for each day">
-      <table>
-        <thead><tr><th scope="col">Day</th><th scope="col">Views</th></tr></thead>
-        <tbody id="line-table"></tbody>
-      </table>
-      </div>
-    </details>
-  </section>
-
-  <footer class="muted">
-    <p>A gap means the article had fewer than 100 views that day. Some spikes may come from bots that Wikimedia did not filter out.</p>
-    <p>Article summaries come from Wikipedia, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
-    <p>Data: <a href="https://dumps.wikimedia.org/other/pageview_complete/readme.html">Wikimedia pageviews</a>. Code: <a href="https://github.com/AksharGoyal/wiki-spikes">wiki-spikes on GitHub</a>. Made by <a href="https://akshargoyal.github.io/">Akshar Goyal</a>.</p>
-  </footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The page is now in the AksharGoyal.github.io repo. This address still publishes spikes.json for it. -->
+    <meta http-equiv="refresh" content="0; url=/projects/wiki-spikes/" />
+    <title>This page has moved - Akshar Goyal</title>
+    <link
+      rel="canonical"
+      href="https://akshargoyal.github.io/projects/wiki-spikes/"
+    />
+  </head>
+  <body>
+    <main>
+      <h1>This page has moved</h1>
+      <p>
+        <a href="/projects/wiki-spikes/">Go to Wikipedia's biggest spikes</a>
+      </p>
+    </main>
+  </body>
 </html>
