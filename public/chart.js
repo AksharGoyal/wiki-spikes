@@ -19,6 +19,7 @@
  * @property {number} y
  */
 
+const SUMMARY_URL = "https://en.wikipedia.org/api/rest_v1/page/summary/";
 const HEIGHT = 240;
 const MARGIN = { top: 24, right: 16, bottom: 24, left: 48 };
 
@@ -358,6 +359,43 @@ function viewsText(views) {
 }
 
 /**
+ * Return the opening sentences of a Wikipedia article.
+ *
+ * @param {string} title
+ * @returns {Promise<string>}
+ * @throws {Error} if Wikipedia doesn't answer with the article
+ *
+ * @example
+ * await loadSummary("Tugan_Sokhiev"); // "Tugan Taymurazovich Sokhiev is a Russian conductor."
+ */
+async function loadSummary(title) {
+  const response = await fetch(SUMMARY_URL + encodeURIComponent(title));
+  if (!response.ok) {
+    throw new Error(`The summary of ${title} returned ${response.status}`);
+  }
+  const { extract } = await response.json();
+  return extract;
+}
+
+/**
+ * Show the article's opening sentences, or nothing if they can't be loaded.
+ *
+ * @param {string} title
+ */
+async function showSummary(title) {
+  const summary = byId("summary");
+  summary.textContent = "";
+  summary.dataset.title = title;
+  try {
+    const text = await loadSummary(title);
+    // A slow answer for an earlier choice must not replace the newest one
+    if (summary.dataset.title === title) summary.textContent = text;
+  } catch (error) {
+    console.error(error); // the charts still work without it
+  }
+}
+
+/**
  * Show one article's heading, line and table.
  *
  * @param {string[]} days
@@ -369,6 +407,7 @@ function showArticle(days, spike) {
     `${viewsText(spike.views)} on ${days.at(-1)}, ${wholeNumber(spike.ratio)}× the normal ${wholeNumber(spike.baseline)}.`;
   byId("article-link").href =
     `https://en.wikipedia.org/wiki/${encodeURIComponent(spike.title)}`;
+  showSummary(spike.title);
   drawLine(days, spike.history);
 
   const rows = days.map((day, index) => {
