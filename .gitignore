@@ -23,6 +23,3 @@ logs/
 
 # Made by the daily job
 public/spikes.json
-
-# JavaScript tools
-node_modules/

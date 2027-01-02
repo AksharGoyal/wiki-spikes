@@ -6,7 +6,7 @@
 
 A daily data pipeline that finds the English Wikipedia articles getting far more views than usual.
 
-**See the result: https://akshargoyal.github.io/wiki-spikes/**
+**See the result: https://akshargoyal.github.io/projects/wiki-spikes/**
 
 Wikipedia already publishes its most-viewed articles. This project compares each article with its own normal level instead, so it also finds small articles that suddenly get attention. It is a learning project that runs only on free services.
 
@@ -57,10 +57,12 @@ The [design](docs/design.md) explains the choices and the alternatives considere
 |---|---|
 | [`src/wiki_spikes/`](src/wiki_spikes/) | Download, clean, check, store and export, in Python |
 | [`dbt/`](dbt/) | The SQL tables and their tests |
-| [`public/`](public/) | The chart page, in plain HTML, CSS and JavaScript |
-| [`tests/`](tests/) | Python tests, which also run the SQL on small made-up files, and JavaScript tests |
-| [`.github/workflows/`](.github/workflows/) | `checks.yml` for pull requests, `daily.yml` for new data, `publish.yml` for the page |
+| [`public/`](public/) | What GitHub Pages serves: the daily `spikes.json`, and a redirect to the chart page |
+| [`tests/`](tests/) | Python tests, which also run the SQL on small made-up files |
+| [`.github/workflows/`](.github/workflows/) | `checks.yml` for pull requests, `daily.yml` for new data, `publish.yml` for the chart's data |
 | [`docs/glossary/`](docs/glossary/README.md) | Plain-language explanations of the terms used |
+
+The chart page itself is in the [portfolio repo](https://github.com/AksharGoyal/AksharGoyal.github.io), with its own checks and tests. It reads `spikes.json` from this project's address.
 
 ## Development
 
@@ -79,25 +81,12 @@ uv run ruff check
 uv run ty check
 ```
 
-The chart page has its own checks, which need [Node.js](https://nodejs.org/) 22 or newer:
-
-```bash
-npm ci
-npm run check
-```
-
 Running the pipeline itself needs an R2 bucket named `wiki-spikes` and these environment variables: `R2_BUCKET`, `R2_ENDPOINT`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. Each day downloads about 500 MB. dbt compares a day only when the 31 days before it are stored, so the first load needs 32 days.
 
 ```bash
 uv run python -m wiki_spikes.daily --days 32
 uv run dbt build --project-dir dbt --profiles-dir dbt
 uv run python -m wiki_spikes.export
-```
-
-To see the page, serve it and open http://localhost:8000:
-
-```bash
-uv run python -m http.server 8000 --directory public
 ```
 
 ## Data

@@ -46,5 +46,5 @@ Small, fast checks that the code does what it says.
   **Read more:** [httpx: mock transports](https://www.python-httpx.org/advanced/transports/#mock-transports)
 
 - **`node --test`** — the test runner built into Node.js, so JavaScript tests need no extra library.
-  **Seen in:** `logic.test.js`.
+  **Seen in:** `wiki-spikes-logic.test.js`, in the portfolio repo.
   **Read more:** [Node.js: test runner](https://nodejs.org/api/test.html)

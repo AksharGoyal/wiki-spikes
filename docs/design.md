@@ -16,7 +16,7 @@ Wikimedia's daily `pageview_complete` user file, which separates out detected bo
 
 ## Schedule
 
-Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from the past week. Publishing is a separate workflow: it runs after each daily load, and by itself when a change to the page or the tables is merged, without checking for new data.
+Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from the past week. Publishing is a separate workflow: it runs after each daily load, and by itself when a change to the tables or the export is merged, without checking for new data.
 
 ## Flow
 
@@ -24,7 +24,7 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 2. **Clean (Polars):** keep English Wikipedia, add up desktop, mobile web and app views, then keep articles with at least 100 views.
 3. **Store:** one Parquet file per day in a private Cloudflare R2 bucket. Files are deleted after 60 days, because the baseline only needs 31. An older day can be loaded again from Wikimedia.
 4. **Model (DuckDB and dbt):** compare each article's views with its median over the previous 31 days.
-5. **Publish:** a small JSON file on GitHub Pages.
+5. **Publish:** a small JSON file on GitHub Pages. The chart page is in the [portfolio repo](https://github.com/AksharGoyal/AksharGoyal.github.io) and reads it from there.
 
 ## Tables
 
