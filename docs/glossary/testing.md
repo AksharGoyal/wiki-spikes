@@ -44,3 +44,7 @@ Small, fast checks that the code does what it says.
 - **Mock transport** — a stand-in for the network in httpx. It lets a test choose the reply, such as a `404`, without contacting the real server.
   **Seen in:** `reply_with` in `test_fetch.py`.
   **Read more:** [httpx: mock transports](https://www.python-httpx.org/advanced/transports/#mock-transports)
+
+- **`node --test`** — the test runner built into Node.js, so JavaScript tests need no extra library.
+  **Seen in:** `logic.test.js`.
+  **Read more:** [Node.js: test runner](https://nodejs.org/api/test.html)
