@@ -43,3 +43,11 @@ Getting one large file from Wikimedia without filling memory or trusting half a 
 
 - **Grace period** — how long something may be late before it counts as a problem. Without one, a normal delay raises an alarm, and people learn to ignore alarms.
   **Seen in:** `MAX_DELAY` in `daily.py`.
+
+- **Retry with backoff** — trying a failed request again, waiting longer each time so a struggling server can recover. Only retry errors that may pass, and only work that is safe to repeat.
+  **Seen in:** `download_day` in `fetch.py`.
+  **Read more:** [Tenacity](https://tenacity.readthedocs.io/en/latest/)
+
+- **Jitter** — a random part added to each wait, so many programs that failed together don't all come back at the same moment.
+  **Seen in:** `wait_exponential_jitter` in `fetch.py`.
+  **Read more:** [AWS: backoff and jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)

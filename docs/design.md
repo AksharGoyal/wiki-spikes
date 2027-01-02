@@ -44,6 +44,7 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 
 - **Re-run:** replaces that day's file, so nothing is duplicated.
 - **Late file:** skipped, and the next run picks it up. The run fails if the file is still missing 48 hours after its day ended, but only after storing the other days.
+- **Dropped connection or busy server:** the download is tried up to 4 times, waiting about 10, 20 and 40 seconds. A missing file or a refused request is not tried again, because waiting a minute would not help.
 - **Any failure:** the last good chart stays up with its date showing, and the Actions run is marked failed.
 - **First 31 days:** loaded by a manual backfill job, a few days at a time.
 

@@ -4,10 +4,17 @@ from datetime import date
 from pathlib import Path
 
 import httpx
+from tenacity import (
+    retry,
+    retry_if_exception,
+    stop_after_attempt,
+    wait_exponential_jitter,
+)
 
 BASE_URL = "https://dumps.wikimedia.org/other/pageview_complete"
 USER_AGENT = "wiki-spikes/0.1.0 (https://github.com/AksharGoyal/wiki-spikes)"
 CHUNK_BYTES = 1024 * 1024
+MAX_ATTEMPTS = 4
 
 
 class NotPublishedError(Exception):
@@ -25,10 +32,32 @@ def build_url(day: date) -> str:
     return f"{BASE_URL}/{day:%Y}/{day:%Y-%m}/pageviews-{day:%Y%m%d}-user.bz2"
 
 
+def is_temporary(error: BaseException) -> bool:
+    """Return whether the same request may work if it is sent again.
+
+    >>> is_temporary(httpx.ConnectError("connection refused"))
+    True
+    >>> is_temporary(NotPublishedError("2027-01-01 is not published yet"))
+    False
+    """
+    if isinstance(error, httpx.HTTPStatusError):
+        status = error.response.status_code
+        return status == httpx.codes.TOO_MANY_REQUESTS or status >= 500
+    return isinstance(error, httpx.TransportError)
+
+
+# Waits about 10, 20 and 40 seconds, plus a random part
+@retry(
+    retry=retry_if_exception(is_temporary),
+    stop=stop_after_attempt(MAX_ATTEMPTS),
+    wait=wait_exponential_jitter(multiplier=10, max=120, jitter=5),
+    reraise=True,
+)
 def download_day(day: date, dest_dir: Path) -> Path:
     """Download the pageview file for day into dest_dir and return its path.
 
-    The file only gets its final name once every byte has arrived.
+    The file only gets its final name once every byte has arrived. Errors that may
+    pass, such as a dropped connection, are tried again up to MAX_ATTEMPTS times.
     Raise NotPublishedError if the file doesn't exist yet, httpx.HTTPError if the
     server replies with another error or the connection fails, and ValueError if the
     size differs from Content-Length.
