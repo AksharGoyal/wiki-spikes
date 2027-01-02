@@ -36,3 +36,10 @@ Getting one large file from Wikimedia without filling memory or trusting half a 
 - **Exception family** — errors that share a parent class, so they can be caught together. `httpx.HTTPError` covers both an error reply such as `404` and a connection that drops halfway.
   **Seen in:** the docstring of `download_day`.
   **Read more:** [httpx: exceptions](https://www.python-httpx.org/exceptions/)
+
+- **Custom exception** — an error type of your own, for a case the caller should treat differently. A missing file is normal for a few hours, but a server error is not, so each needs its own type.
+  **Seen in:** `NotPublishedError` in `fetch.py`.
+  **Read more:** [Python: user-defined exceptions](https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions)
+
+- **Grace period** — how long something may be late before it counts as a problem. Without one, a normal delay raises an alarm, and people learn to ignore alarms.
+  **Seen in:** `MAX_DELAY` in `daily.py`.

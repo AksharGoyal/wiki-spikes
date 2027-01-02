@@ -4,7 +4,7 @@ A daily data pipeline that finds the English Wikipedia articles getting far more
 
 ## Status
 
-Every step in the [design](docs/design.md) is built, from the download to the chart. Still to do: handling days when Wikimedia publishes its file late.
+Every step in the [design](docs/design.md) is built, from the download to the chart.
 
 ## Development
 

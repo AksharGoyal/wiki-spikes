@@ -10,6 +10,10 @@ USER_AGENT = "wiki-spikes/0.1.0 (https://github.com/AksharGoyal/wiki-spikes)"
 CHUNK_BYTES = 1024 * 1024
 
 
+class NotPublishedError(Exception):
+    """Wikimedia has no file for this day yet."""
+
+
 def build_url(day: date) -> str:
     """Return the address of Wikimedia's user pageview file for day.
 
@@ -25,8 +29,9 @@ def download_day(day: date, dest_dir: Path) -> Path:
     """Download the pageview file for day into dest_dir and return its path.
 
     The file only gets its final name once every byte has arrived.
-    Raise httpx.HTTPError if the server replies with an error, such as 404, or the
-    connection fails, and ValueError if the size differs from Content-Length.
+    Raise NotPublishedError if the file doesn't exist yet, httpx.HTTPError if the
+    server replies with another error or the connection fails, and ValueError if the
+    size differs from Content-Length.
 
     Preconditions:
     - dest_dir exists
@@ -39,6 +44,8 @@ def download_day(day: date, dest_dir: Path) -> Path:
     with httpx.stream(
         "GET", url, headers={"User-Agent": USER_AGENT}, timeout=30
     ) as response:
+        if response.status_code == httpx.codes.NOT_FOUND:
+            raise NotPublishedError(f"{day} is not published yet")
         response.raise_for_status()
         expected_bytes = int(response.headers["Content-Length"])
         with part_path.open("wb") as file:
