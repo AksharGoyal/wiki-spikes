@@ -16,7 +16,7 @@ Wikimedia's daily `pageview_complete` user file, which separates out detected bo
 
 ## Schedule
 
-Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from the past week. Merging a change to the page or the pipeline also starts a run, so it is published straight away.
+Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from the past week. Publishing is a separate workflow: it runs after each daily load, and by itself when a change to the page or the tables is merged, without checking for new data.
 
 ## Flow
 

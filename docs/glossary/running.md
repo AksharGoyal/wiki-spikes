@@ -3,11 +3,11 @@
 How the scripts and checks are started, on your machine and on GitHub.
 
 - **`python -m`** — runs a module by its import name, wherever its file is. `uv run fetch.py` fails from the repo's top folder because the file is inside `src/wiki_spikes/`.
-  **Seen in:** the last step of `daily.yml`.
+  **Seen in:** the `ingest` job in `daily.yml`.
   **Read more:** [Python: -m](https://docs.python.org/3/using/cmdline.html#cmdoption-m)
 
 - **Quoting a variable (`"$DAYS"`)** — keeps the value as one argument, even if it contains spaces.
-  **Seen in:** the last step of `daily.yml`.
+  **Seen in:** the `ingest` job in `daily.yml`.
 
 - **actionlint** — a tool that checks GitHub workflow files for mistakes before you push them.
   **Read more:** [actionlint](https://github.com/rhysd/actionlint)
@@ -37,8 +37,15 @@ How the scripts and checks are started, on your machine and on GitHub.
   **Read more:** [crontab.guru](https://crontab.guru/), which turns a schedule into words
 
 - **Path filter** — the `paths` list under a workflow's `push`. The workflow starts only if the push changed a file that matches.
-  **Seen in:** `daily.yml`, so merging a change to the page publishes it, but a change to the docs does not start a run.
+  **Seen in:** `publish.yml`, so merging a change to the page publishes it, but a change to the docs does not start a run.
   **Read more:** [GitHub: paths](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)
+
+- **Ingest** — bringing data in from outside: here, downloading, cleaning and storing each new day.
+  **Seen in:** the `ingest` job in `daily.yml`.
+
+- **Reusable workflow (`workflow_call`)** — a workflow that another one can run as a job, like calling a function. The steps are written once, and the caller decides which secrets and permissions to hand over.
+  **Seen in:** `publish.yml`, which `daily.yml` calls and which also runs by itself when the page changes.
+  **Read more:** [GitHub: reuse workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
 
 - **Repository secret** — a value GitHub stores encrypted and hands to a workflow when it runs. It can't be read back, and it is hidden if it appears in a log.
   **Seen in:** the R2 keys in `daily.yml`.
@@ -63,13 +70,13 @@ How the scripts and checks are started, on your machine and on GitHub.
   **Seen in:** `daily.yml`.
   **Read more:** [Python: PYTHONUNBUFFERED](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONUNBUFFERED)
 
-- **GitHub Pages** — free hosting for plain files: HTML, CSS, JavaScript and data. Nothing runs on the server, so the daily job prepares everything first.
-  **Seen in:** the `publish` job in `daily.yml`.
+- **GitHub Pages** — free hosting for plain files: HTML, CSS, JavaScript and data. Nothing runs on the server, so a workflow prepares everything first.
+  **Seen in:** the `deploy` job in `publish.yml`.
   **Read more:** [GitHub: publishing with a workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 - **`needs`** — makes a job wait for another one, and skips it if that one fails. If the data is bad, nothing is published and the last good page stays up.
-  **Seen in:** the `publish` job in `daily.yml`.
+  **Seen in:** the `deploy` job in `publish.yml`.
   **Read more:** [GitHub: jobs that depend on others](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)
 
-- **Least privilege** — give each job only the access it uses. `publish` may change the site but has no R2 keys, and `store` has the keys but can't change the site.
-  **Seen in:** `permissions` in `daily.yml`.
+- **Least privilege** — give each job only the access it uses. `deploy` may change the site but uses no R2 keys, and `build` uses the keys but can't change the site.
+  **Seen in:** `permissions` in `publish.yml`.
