@@ -27,11 +27,3 @@ How the web page reads the data and draws it. Its code is in the [portfolio repo
 - **Graceful degradation** — when an extra part fails, the main part keeps working.
   **Seen in:** the summary stays empty if Wikipedia can't be reached, and the charts are still drawn.
   **Read more:** [MDN: graceful degradation](https://developer.mozilla.org/en-US/docs/Glossary/Graceful_degradation)
-
-- **Lookup object** — a table of options, where each name leads to the settings for it. Adding an option means adding an entry, not another `if` in every function.
-  **Seen in:** `RANKINGS` in `wiki-spikes.js`, which holds the field, label and help text of each ranking.
-  **Read more:** [MDN: working with objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects)
-
-- **Radio buttons** — a group where only one option can be on. The browser already handles the keyboard and screen readers, so there is nothing to build. `fieldset` groups them and `legend` names the group.
-  **Seen in:** "Rank by" in `projects/wiki-spikes/index.html`.
-  **Read more:** [MDN: radio input](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio)

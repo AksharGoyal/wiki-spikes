@@ -15,8 +15,7 @@ def create_tables(connection: duckdb.DuckDBPyConnection) -> None:
     )
     connection.execute(
         "create table mart_top_spikes (day date, rank bigint, title text, "
-        "views bigint, baseline double, ratio double, extra_views double, "
-        "extra_rank bigint)"
+        "views bigint, baseline double, ratio double)"
     )
 
 
@@ -49,17 +48,17 @@ def test_build_chart_uses_the_newest_day_in_rank_order(
     )
     connection.execute(
         "insert into mart_top_spikes values "
-        "('2026-12-31', 1, 'Old', 50000, 100, 500, 49900, 1), "
-        "('2027-01-01', 2, 'Dog', 45000, 300, 150, 44700, 1), "
-        "('2027-01-01', 1, 'Cat', 20000, 100, 200, 19900, 2)"
+        "('2026-12-31', 1, 'Old', 50000, 100, 500), "
+        "('2027-01-01', 2, 'Dog', 45000, 300, 150), "
+        "('2027-01-01', 1, 'Cat', 20000, 100, 200)"
     )
 
     chart = build_chart(connection)
 
     cat = chart["spikes"][0]
     assert [spike["title"] for spike in chart["spikes"]] == ["Cat", "Dog"]
-    assert (cat["views"], cat["baseline"], cat["ratio"]) == (20_000, 100, 200)
-    assert (cat["extra_views"], cat["rank"], cat["extra_rank"]) == (19_900, 1, 2)
+    assert (cat["views"], cat["baseline"]) == (20_000, 100)
+    assert (cat["ratio"], cat["rank"]) == (200, 1)
     assert (chart["days"][0], chart["days"][-1]) == ("2026-12-01", "2027-01-01")
     assert cat["history"] == [None] * 31 + [20_000]
     assert json.loads(json.dumps(chart)) == chart
@@ -80,7 +79,7 @@ def test_main_writes_a_file_the_page_can_read(
         create_tables(connection)
         connection.execute(
             "insert into mart_top_spikes values "
-            "('2027-01-01', 1, 'Cat', 20000, 100, 200, 19900, 1)"
+            "('2027-01-01', 1, 'Cat', 20000, 100, 200)"
         )
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("DUCKDB_PATH", str(database))

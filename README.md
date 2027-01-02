@@ -24,7 +24,7 @@ flowchart LR
 2. **Clean** it: keep English Wikipedia, set bad rows aside, add up desktop and mobile views, and keep articles with at least 100 views. About 12 million rows become 250,000.
 3. **Store** the day as one Parquet file of about 2 MB.
 4. **Compare** each article's views with its normal level, the median of the previous 31 days.
-5. **Publish** the 10 biggest spikes, ranked by ratio (views ÷ normal) and by extra views (views − normal).
+5. **Publish** the 10 biggest spikes, ranked by ratio (views ÷ normal).
 
 GitHub Actions runs this every day at 07:00 UTC.
 
@@ -44,7 +44,7 @@ GitHub Actions runs this every day at 07:00 UTC.
 
 - **It shows what spiked, not why.** Some spikes may come from bots that Wikimedia did not filter out.
 - **Ratios for little-read articles are low estimates.** A day under 100 views is not stored, so it counts as 100.
-- **Brand-new pages rank high by ratio**, because they have no history. `Deaths_in_2027` was second on 1 January 2027.
+- **Brand-new pages rank high**, because they have no history. `Deaths_in_2027` was second on 1 January 2027.
 - **Redirects and misspelled titles** are counted separately from the main article.
 - **Articles under 10,000 views** that day are left out, because small numbers jump easily.
 - **The schedule can stop.** GitHub turns off schedules in public repositories after 60 days without activity.
