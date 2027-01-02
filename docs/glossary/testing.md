@@ -40,3 +40,7 @@ Small, fast checks that the code does what it says.
 - **Monkeypatch** — pytest's way to replace something for one test and put it back afterwards, such as a function, a setting or the typed command.
   **Seen in:** `test_daily.py`, which swaps the 500 MB download for a tiny file.
   **Read more:** [pytest: monkeypatch](https://docs.pytest.org/en/stable/how-to/monkeypatch.html)
+
+- **Mock transport** — a stand-in for the network in httpx. It lets a test choose the reply, such as a `404`, without contacting the real server.
+  **Seen in:** `reply_with` in `test_fetch.py`.
+  **Read more:** [httpx: mock transports](https://www.python-httpx.org/advanced/transports/#mock-transports)
