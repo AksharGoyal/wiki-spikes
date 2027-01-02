@@ -49,7 +49,7 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 
 ## Chart
 
-Yesterday's 10 biggest spikes as bars, with a 31-day line for the selected article.
+The newest day's 10 biggest spikes as bars, ranked by ratio or by extra views, with a 32-day line and Wikipedia's summary for the selected article.
 
 A small, documented exclusion list removes adult pages and non-articles such as `Main_Page`.
 

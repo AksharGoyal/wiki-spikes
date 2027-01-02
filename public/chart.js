@@ -1,13 +1,25 @@
 // Draws the page from spikes.json, which the daily job writes.
 
 /**
- * One article in the top 10.
+ * One article in either top 10.
  * @typedef {object} Spike
  * @property {string} title - as Wikipedia stores it, with underscores
  * @property {number} views - on the newest day
  * @property {number} baseline - its median daily views over the previous 31 days
  * @property {number} ratio - views divided by baseline
+ * @property {number} extra_views - views minus baseline
+ * @property {number} rank - its place by ratio, from 1
+ * @property {number} extra_rank - its place by extra views, from 1
  * @property {(number | null)[]} history - views per day, oldest first, null under 100
+ */
+
+/**
+ * One way to order the spikes.
+ * @typedef {object} Ranking
+ * @property {"rank" | "extra_rank"} rank - the field with each spike's place
+ * @property {"ratio" | "extra_views"} value - the field the bars show
+ * @property {(value: number) => string} label - writes a bar's value
+ * @property {string} help - what the values mean
  */
 
 /**
@@ -20,8 +32,25 @@
  */
 
 const SUMMARY_URL = "https://en.wikipedia.org/api/rest_v1/page/summary/";
+const TOP_COUNT = 10;
 const HEIGHT = 240;
 const MARGIN = { top: 24, right: 16, bottom: 24, left: 48 };
+
+/** @type {Record<string, Ranking>} */
+const RANKINGS = {
+  ratio: {
+    rank: "rank",
+    value: "ratio",
+    label: (value) => `${wholeNumber(value)}×`,
+    help: "100× means 100 times the article's normal daily views.",
+  },
+  extra: {
+    rank: "extra_rank",
+    value: "extra_views",
+    label: (value) => `+${shortNumber(value)}`,
+    help: "+100K means 100,000 more views than on a normal day.",
+  },
+};
 
 /**
  * Return the page's element with this id.
@@ -87,20 +116,37 @@ async function loadChart() {
 }
 
 /**
- * Return a bar's width in percent, where the biggest ratio fills 100.
+ * Return the top 10 spikes in one ranking, biggest first.
+ *
+ * @param {Spike[]} spikes
+ * @param {"rank" | "extra_rank"} rank
+ * @returns {Spike[]}
+ *
+ * @example
+ * topSpikes([{ title: "B", rank: 2 }, { title: "C", rank: 11 }, { title: "A", rank: 1 }], "rank");
+ * // [{ title: "A", rank: 1 }, { title: "B", rank: 2 }]
+ */
+function topSpikes(spikes, rank) {
+  return spikes
+    .filter((spike) => spike[rank] <= TOP_COUNT)
+    .sort((a, b) => a[rank] - b[rank]);
+}
+
+/**
+ * Return a bar's width in percent, where the biggest value fills 100.
  *
  * Preconditions:
- * - 0 < ratio <= biggestRatio
+ * - 0 < value <= biggest
  *
- * @param {number} ratio
- * @param {number} biggestRatio
+ * @param {number} value
+ * @param {number} biggest
  * @returns {number}
  *
  * @example
  * barWidth(50, 200); // 25
  */
-function barWidth(ratio, biggestRatio) {
-  return (ratio / biggestRatio) * 100;
+function barWidth(value, biggest) {
+  return (value / biggest) * 100;
 }
 
 /**
@@ -197,22 +243,25 @@ function shape(parent, tag, attributes, text = "") {
 }
 
 /**
- * Draw one bar per spike. Choosing a bar calls onSelect with its spike.
+ * Replace the bars with one per spike. Choosing a bar calls onSelect with its spike.
  *
  * Preconditions:
- * - spikes is not empty, and its first spike has the biggest ratio
+ * - spikes is not empty, and is in the ranking's order
  *
  * @param {Spike[]} spikes
+ * @param {Ranking} ranking
  * @param {(spike: Spike) => void} onSelect
  */
-function drawBars(spikes, onSelect) {
-  const biggestRatio = spikes[0].ratio;
+function drawBars(spikes, ranking, onSelect) {
+  const biggest = spikes[0][ranking.value];
+  byId("bars").replaceChildren();
   for (const spike of spikes) {
+    const value = spike[ranking.value];
     const button = element("button");
     const track = element("span", "", "track");
     const bar = element("span", "", "bar");
-    bar.style.width = `${barWidth(spike.ratio, biggestRatio)}%`;
-    track.append(bar, element("span", `${wholeNumber(spike.ratio)}×`, "value"));
+    bar.style.width = `${barWidth(value, biggest)}%`;
+    track.append(bar, element("span", ranking.label(value), "value"));
     button.append(element("span", readable(spike.title), "title"), track);
     button.title = `${wholeNumber(spike.views)} views, normally ${wholeNumber(spike.baseline)}`;
 
@@ -427,12 +476,24 @@ async function main() {
   const { days, spikes } = await loadChart();
   byId("newest-day").textContent = days.at(-1);
 
-  let selected = spikes[0];
-  drawBars(spikes, (spike) => {
-    selected = spike;
-    showArticle(days, spike);
+  let selected;
+  const showRanking = (name) => {
+    const ranking = RANKINGS[name];
+    const top = topSpikes(spikes, ranking.rank);
+    byId("ranking-help").textContent = ranking.help;
+    drawBars(top, ranking, (spike) => {
+      selected = spike;
+      showArticle(days, spike);
+    });
+    // Keep the chosen article if it is in this ranking too
+    const index = Math.max(top.indexOf(selected), 0);
+    byId("bars").querySelectorAll("button")[index].click();
+  };
+  byId("rankings").addEventListener("change", (event) => {
+    showRanking(event.target.value);
   });
-  byId("bars").querySelector("button").click();
+  // A browser may restore an earlier choice when the page is reloaded
+  showRanking(byId("rankings").querySelector(":checked").value);
   addEventListener("resize", () => drawLine(days, selected.history));
 }
 
