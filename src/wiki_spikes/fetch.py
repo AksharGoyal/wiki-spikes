@@ -1,7 +1,5 @@
 """Download one day of Wikipedia pageviews from Wikimedia."""
 
-import argparse
-import time
 from datetime import date
 from pathlib import Path
 
@@ -53,38 +51,3 @@ def download_day(day: date, dest_dir: Path) -> Path:
 
     part_path.replace(final_path)
     return final_path
-
-
-def describe_download(size_bytes: int, seconds: float) -> str:
-    """Return a one-line summary of a finished download, with 1 MB as 1,000,000 bytes.
-
-    Preconditions:
-    - seconds > 0
-
-    >>> describe_download(486_000_000, 900.0)
-    '486.0 MB in 900.0 s (0.54 MB/s)'
-    """
-    megabytes = size_bytes / 1_000_000
-    megabytes_per_second = megabytes / seconds
-    return f"{megabytes:.1f} MB in {seconds:.1f} s ({megabytes_per_second:.2f} MB/s)"
-
-
-def main() -> None:
-    """Download the day given on the command line and print how long it took."""
-    parser = argparse.ArgumentParser(description="Download one day of pageviews.")
-    parser.add_argument(
-        "day", type=date.fromisoformat, help="day to download, as YYYY-MM-DD"
-    )
-    args = parser.parse_args()
-
-    dest_dir = Path("data")
-    dest_dir.mkdir(exist_ok=True)
-
-    start = time.perf_counter()
-    path = download_day(args.day, dest_dir)
-    seconds = time.perf_counter() - start
-    print(describe_download(path.stat().st_size, seconds))
-
-
-if __name__ == "__main__":
-    main()
