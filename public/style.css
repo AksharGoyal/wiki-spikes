@@ -1,32 +1,60 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://akshargoyal.github.io/assets/fonts/jetbrains-mono-variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Colors copied from css/tokens.css in the AksharGoyal.github.io repo */
 :root {
   color-scheme: light dark;
-  --surface: #ffffff;
-  --text: #191919;
-  --muted: #666666;
-  --grid: #e4e4e4;
-  --selected: #f1f5fa;
-  --series: #257de0;
+  --bg: #f1f5f9;
+  --surface: #fff;
+  --text: #1e293b;
+  --heading: #0f172a;
+  --muted: #475569;
+  --link: #0f766e;
+  --grid: #cbd5e1;
+  --glow-1: #99f6e4;
+  --glow-2: #c7d2fe;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface: #191919;
-    --text: #efefef;
-    --muted: #9c9c9c;
-    --grid: #333333;
-    --selected: #262b31;
-    --series: #338ced;
+    --bg: #0b1324;
+    --surface: #141c2e;
+    --text: #bcc6e0;
+    --heading: #e6f1ff;
+    --muted: #8892b0;
+    --link: #5eead4;
+    --grid: #2b3650;
+    --glow-1: #134e4a;
+    --glow-2: #312e81;
   }
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--surface); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
-h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
-h2 { margin: 0; font-size: 1.125rem; overflow-wrap: anywhere; }
-section { margin-top: 32px; }
-a { color: inherit; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+/* The portfolio's background glow, without the movement */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 15%, var(--glow-1), transparent 40vmax),
+    radial-gradient(circle at 90% 75%, var(--glow-2), transparent 40vmax);
+  opacity: 0.25;
+}
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
+h1, h2 { font-family: var(--mono); font-weight: 600; overflow-wrap: anywhere; }
+h1 { margin: 0 0 12px; color: var(--heading); font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { margin: 0; color: var(--link); font-size: 1rem; }
+section { margin-top: 48px; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .muted { margin: 4px 0 12px; color: var(--muted); font-size: 0.875rem; }
-.muted strong { color: var(--text); }
+.muted strong { color: var(--heading); }
 
 #bars { list-style: none; margin: 0; padding: 0; }
 #bars button {
@@ -45,19 +73,19 @@ a { color: inherit; }
   text-align: left;
   cursor: pointer;
 }
-#bars button:hover, #bars button[aria-pressed="true"] { background: var(--selected); }
-#bars button[aria-pressed="true"] .title { font-weight: 600; }
+#bars button:hover, #bars button[aria-pressed="true"] { background: var(--surface); }
+#bars button[aria-pressed="true"] .title { color: var(--heading); font-weight: 600; }
 .title { overflow-wrap: anywhere; }
 .track { display: flex; align-items: center; gap: 8px; padding-right: 56px; }
-.bar { flex: none; height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--series); }
+.bar { flex: none; height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--link); }
 .value { font-variant-numeric: tabular-nums; }
 
 #line-chart { position: relative; height: 240px; }
 #line-chart svg { display: block; width: 100%; height: 100%; }
 #line-chart text { fill: var(--muted); font-size: 12px; }
 .grid { stroke: var(--grid); }
-.line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.dot { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+.line { fill: none; stroke: var(--link); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dot { fill: var(--link); stroke: var(--bg); stroke-width: 2; }
 .tooltip {
   position: absolute;
   top: 0;
