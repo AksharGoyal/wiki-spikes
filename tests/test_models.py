@@ -9,10 +9,11 @@ import polars as pl
 import pytest
 
 LAST_DAY = date(2026, 12, 31)
-USUAL_VIEWS = {"Steady": 1_000, "One_old_spike": 1_000}
+USUAL_VIEWS = {"Steady": 1_000, "One_old_spike": 1_000, "Popular": 1_000_000}
 LAST_DAY_VIEWS = {
     "Steady": 1_000,
     "One_old_spike": 15_000,
+    "Popular": 1_200_000,
     "Unknown": 20_000,
     "Too_small": 9_999,
     "Main_Page": 3_000_000,
@@ -62,7 +63,9 @@ def spikes(database: duckdb.DuckDBPyConnection) -> dict[str, tuple]:
 @pytest.fixture(scope="module")
 def top_titles(database: duckdb.DuckDBPyConnection) -> list[str]:
     """Return the titles in mart_top_spikes, in rank order."""
-    rows = database.sql("select title from mart_top_spikes order by rank").fetchall()
+    rows = database.sql(
+        "select title from mart_top_spikes where rank <= 10 order by rank"
+    ).fetchall()
     return [title for (title,) in rows]
 
 
@@ -88,6 +91,40 @@ def test_missing_days_count_as_100_views(spikes: dict[str, tuple]) -> None:
 def test_top_spikes_are_the_ten_biggest_articles(top_titles: list[str]) -> None:
     fillers = [f"Filler_{n}" for n in range(9, 1, -1)]
     assert top_titles == ["Film:_Part_Two", "Unknown", *fillers]
+
+
+def test_extra_views_are_the_views_above_the_baseline(
+    database: duckdb.DuckDBPyConnection,
+) -> None:
+    rows = database.sql(
+        "select extra_views from fct_article_spikes where title = 'One_old_spike'"
+    ).fetchall()
+    assert rows == [(14_000,)]
+
+
+def test_second_ranking_has_the_most_extra_views_first(
+    database: duckdb.DuckDBPyConnection,
+) -> None:
+    rows = database.sql(
+        "select title from mart_top_spikes where extra_rank <= 10 order by extra_rank"
+    ).fetchall()
+    fillers = [f"Filler_{n}" for n in range(9, 3, -1)]
+    assert [title for (title,) in rows] == [
+        "Popular",
+        "Film:_Part_Two",
+        "Unknown",
+        "One_old_spike",
+        *fillers,
+    ]
+
+
+def test_article_in_both_rankings_has_one_row(
+    database: duckdb.DuckDBPyConnection,
+) -> None:
+    rows = database.sql(
+        "select rank, extra_rank from mart_top_spikes where title = 'Unknown'"
+    ).fetchall()
+    assert rows == [(2, 3)]
 
 
 def test_small_articles_are_not_charted(top_titles: list[str]) -> None:

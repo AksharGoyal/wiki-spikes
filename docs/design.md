@@ -32,7 +32,7 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 |---|---|
 | `stg_daily_views` | article per day |
 | `fct_article_spikes` | article per day, with baseline and ratio |
-| `mart_top_spikes` | the 10 biggest spikes per day, minimum 10,000 views |
+| `mart_top_spikes` | the 10 biggest spikes per day by ratio and by extra views, minimum 10,000 views |
 
 ## Validation
 

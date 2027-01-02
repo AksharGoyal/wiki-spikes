@@ -49,7 +49,7 @@ def build_chart(connection: duckdb.DuckDBPyConnection) -> dict:
         """
         select title, views, baseline, ratio
         from mart_top_spikes
-        where day = ?
+        where day = ? and rank <= 10
         order by rank
         """,
         [newest],

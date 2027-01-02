@@ -49,6 +49,7 @@ def test_build_chart_uses_the_newest_day_in_rank_order(
     connection.execute(
         "insert into mart_top_spikes values "
         "('2026-12-31', 1, 'Old', 50000, 100, 500), "
+        "('2027-01-01', 11, 'Only_in_the_other_top_10', 90000, 80000, 1.125), "
         "('2027-01-01', 2, 'Dog', 15000, 100, 150), "
         "('2027-01-01', 1, 'Cat', 20000, 100, 200)"
     )

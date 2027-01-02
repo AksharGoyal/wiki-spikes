@@ -16,3 +16,6 @@ The idea the project is named after.
 
 - **Floor value** — the smallest value used in place of a missing or tiny one, so that a division always has something sensible to divide by.
   **Seen in:** missing days counting as 100 views in `fct_article_spikes.sql`.
+
+- **Ratio vs difference** — two ways to compare a number with normal. The ratio (views ÷ baseline) favors small articles, and the difference (views − baseline) favors big ones. On 1 January 2027, `King_(2026_film)` got 157,536 extra views, but that was only 5 times its normal.
+  **Seen in:** `ratio` and `extra_views` in `fct_article_spikes.sql`.
