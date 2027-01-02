@@ -1,10 +1,10 @@
 # wiki-spikes
 
-A data pipeline, in progress, that will find the English Wikipedia articles getting far more views than usual each day. It is a learning project, built one step at a time.
+A daily data pipeline that finds the English Wikipedia articles getting far more views than usual, and publishes them on [a chart page](https://akshargoyal.github.io/wiki-spikes/). It is a learning project, built one step at a time.
 
 ## Status
 
-Working: downloading a day of pageviews, rejecting bad rows, and storing the cleaned views in Cloudflare R2 as one Parquet file per day. The SQL models, schedule and chart described in the [design](docs/design.md) are not built yet.
+Every step in the [design](docs/design.md) is built, from the download to the chart. Still to do: handling days when Wikimedia publishes its file late.
 
 ## Development
 

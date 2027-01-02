@@ -36,6 +36,10 @@ How the scripts and checks are started, on your machine and on GitHub.
   **Seen in:** `daily.yml`.
   **Read more:** [crontab.guru](https://crontab.guru/), which turns a schedule into words
 
+- **Path filter** — the `paths` list under a workflow's `push`. The workflow starts only if the push changed a file that matches.
+  **Seen in:** `daily.yml`, so merging a change to the page publishes it, but a change to the docs does not start a run.
+  **Read more:** [GitHub: paths](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)
+
 - **Repository secret** — a value GitHub stores encrypted and hands to a workflow when it runs. It can't be read back, and it is hidden if it appears in a log.
   **Seen in:** the R2 keys in `daily.yml`.
   **Read more:** [GitHub: using secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)

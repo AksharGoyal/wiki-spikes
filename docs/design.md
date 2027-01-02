@@ -16,7 +16,7 @@ Wikimedia's daily `pageview_complete` user file, which separates out detected bo
 
 ## Schedule
 
-Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from the past week.
+Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from the past week. Merging a change to the page or the pipeline also starts a run, so it is published straight away.
 
 ## Flow
 
@@ -77,4 +77,4 @@ A small, documented exclusion list removes adult pages and non-articles such as 
 
 ## To confirm
 
-- Whether the daily commit of the chart data counts as repository activity. GitHub disables schedules in public repositories after 60 days without any.
+- How to keep the schedule on. GitHub disables schedules in public repositories after 60 days without activity, and the daily job commits nothing.

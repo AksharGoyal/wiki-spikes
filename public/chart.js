@@ -366,16 +366,17 @@ function viewsText(views) {
 function showArticle(days, spike) {
   byId("line-title").textContent = `Daily views: ${readable(spike.title)}`;
   byId("line-summary").textContent =
-    `${viewsText(spike.views)} on ${days.at(-1)}, normally ${wholeNumber(spike.baseline)}.`;
+    `${viewsText(spike.views)} on ${days.at(-1)}, ${wholeNumber(spike.ratio)}× the normal ${wholeNumber(spike.baseline)}.`;
   byId("article-link").href =
     `https://en.wikipedia.org/wiki/${encodeURIComponent(spike.title)}`;
   drawLine(days, spike.history);
 
   const rows = days.map((day, index) => {
+    const views = spike.history[index];
     const row = element("tr");
     row.append(
       element("td", day),
-      element("td", viewsText(spike.history[index])),
+      element("td", views === null ? "Under 100" : wholeNumber(views)),
     );
     return row;
   });
