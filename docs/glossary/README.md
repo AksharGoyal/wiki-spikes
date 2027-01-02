@@ -11,5 +11,6 @@ Plain-language explanations of the terms used in this project. No prior knowledg
 - [Modelling](modelling.md) — turning the daily files into spikes with SQL, DuckDB and dbt.
 - [Storage](storage.md) — what is temporary, what is kept, and where.
 - [Clean code](clean-code.md) — docstrings, doctests, pure functions and other habits that keep the code easy to change.
+- [Chart](chart.md) — how the web page reads the data and draws it.
 - [Testing](testing.md) — how the tests are built, and how they protect `main`.
 - [Running the code](running.md) — starting scripts, passing values in and checking workflow files.

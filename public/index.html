@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The 10 English Wikipedia articles whose views rose the most above normal, updated daily.">
+<title>wiki-spikes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="chart.js" type="module"></script>
+</head>
+<body>
+<main>
+  <h1>Wikipedia's biggest spikes</h1>
+  <p class="muted">The 10 English articles whose views rose the most above normal on
+    <strong id="newest-day">…</strong> (UTC).</p>
+  <p id="error" role="alert" hidden></p>
+
+  <section aria-labelledby="bars-title">
+    <h2 id="bars-title">How many times the normal views</h2>
+    <p class="muted">Normal is the article's median daily views over the previous 31 days. Choose an article to see its history.</p>
+    <ol id="bars"></ol>
+  </section>
+
+  <section aria-labelledby="line-title">
+    <h2 id="line-title"></h2>
+    <p class="muted"><span id="line-summary"></span> <a id="article-link">Open the article</a></p>
+    <div id="line-chart"></div>
+    <details>
+      <summary>Show as a table</summary>
+      <table>
+        <thead><tr><th scope="col">Day</th><th scope="col">Views</th></tr></thead>
+        <tbody id="line-table"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <footer class="muted">
+    <p>A gap means the article had fewer than 100 views that day. Some spikes may come from bots that Wikimedia did not filter out.</p>
+    <p>Data: <a href="https://dumps.wikimedia.org/other/pageview_complete/readme.html">Wikimedia pageviews</a>. Code: <a href="https://github.com/AksharGoyal/wiki-spikes">wiki-spikes on GitHub</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

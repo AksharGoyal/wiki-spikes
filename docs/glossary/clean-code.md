@@ -28,3 +28,7 @@ Habits that make the code easier to read, test and change.
 
 - **Extract a function** — moving code out of a longer function and giving it a name, so it can be reused and tested on its own.
   **Seen in:** `clean_day` in `clean.py`, which `run_day` and the tests both call.
+
+- **JSDoc** — JavaScript's version of a docstring: a `/** */` comment above a function. JavaScript has no type hints, so `@param` and `@returns` state the types, and editors show them as you type. `@example` shows a call and its result, but nothing runs it the way a doctest runs.
+  **Seen in:** every function in `public/chart.js`.
+  **Read more:** [TypeScript: JSDoc reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)
