@@ -1,6 +1,5 @@
 """Save each day's Parquet file to a storage bucket, and list the days already there."""
 
-import argparse
 import os
 from datetime import date
 from pathlib import Path
@@ -43,23 +42,3 @@ def list_days(client: BaseClient, bucket: str) -> list[date]:
     )
     keys = [item["Key"] for page in pages for item in page.get("Contents", [])]
     return sorted(date.fromisoformat(Path(key).stem) for key in keys)
-
-
-def main() -> None:
-    """Upload the day given on the command line, then print how many are stored."""
-    parser = argparse.ArgumentParser(description="Upload one cleaned day.")
-    parser.add_argument(
-        "day", type=date.fromisoformat, help="day to upload, as YYYY-MM-DD"
-    )
-    args = parser.parse_args()
-
-    parquet_path = Path("data") / f"views-{args.day}.parquet"
-    bucket = os.environ["R2_BUCKET"]
-
-    client = make_client()
-    upload_day(client, bucket, args.day, parquet_path)
-    print(f"Uploaded {args.day}; {len(list_days(client, bucket)):,} days stored")
-
-
-if __name__ == "__main__":
-    main()

@@ -1,9 +1,7 @@
 """Turn one raw pageview file into a small table of English Wikipedia views."""
 
-import argparse
 import bz2
 import tempfile
-from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -83,23 +81,3 @@ def clean_day(raw_path: Path, parquet_path: Path) -> None:
     daily_views.write_parquet(parquet_path)
     print(f"Rejected {rejected.height:,} of {total:,} rows")
     print(f"Kept {daily_views.height:,} articles")
-
-
-def main() -> None:
-    """Clean the day given on the command line and save it as a Parquet file."""
-    parser = argparse.ArgumentParser(description="Clean one day of pageviews.")
-    parser.add_argument(
-        "day", type=date.fromisoformat, help="day to clean, as YYYY-MM-DD"
-    )
-    args = parser.parse_args()
-
-    data_dir = Path("data")
-    raw_path = data_dir / f"pageviews-{args.day:%Y%m%d}-user.bz2"
-    parquet_path = data_dir / f"views-{args.day}.parquet"
-
-    clean_day(raw_path, parquet_path)
-    print(f"Saved {parquet_path}")
-
-
-if __name__ == "__main__":
-    main()
