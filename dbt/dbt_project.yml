@@ -10,4 +10,5 @@ models:
     +materialized: table
 
 vars:
+  baseline_days: 31
   views_path: s3://wiki-spikes/daily_views/*.parquet

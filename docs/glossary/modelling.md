@@ -23,7 +23,7 @@ Turning the stored daily files into an answer, using SQL.
   **Seen in:** `previous_views` in `fct_article_spikes.sql`, which looks at the same article's earlier days.
   **Read more:** [DuckDB: window functions](https://duckdb.org/docs/stable/sql/functions/window_functions)
 
-- **Window frame** — which of the related rows to use. `range between interval 28 days preceding and interval 1 day preceding` goes by date, so a missing day doesn't pull in an older one.
+- **Window frame** — which of the related rows to use. `range between interval 31 days preceding and interval 1 day preceding` goes by date, so a missing day doesn't pull in an older one.
   **Seen in:** `fct_article_spikes.sql`.
 
 - **CTE (`with ... as`)** — a named step inside a query, so a long query reads from top to bottom.
@@ -35,3 +35,18 @@ Turning the stored daily files into an answer, using SQL.
 - **Data test** — a check that dbt runs on a finished table. It passes when its query finds no bad rows.
   **Seen in:** `schema.yml` and `one_row_per_article_per_day.sql`.
   **Read more:** [dbt: data tests](https://docs.getdbt.com/docs/build/data-tests)
+
+- **Seed** — a small CSV file kept in the dbt project, which dbt loads as a table. Good for short lists that people edit by hand.
+  **Seen in:** `excluded_titles.csv`, with the reason for each title left out of the chart.
+  **Read more:** [dbt: seeds](https://docs.getdbt.com/docs/build/seeds)
+
+- **`row_number()`** — a window function that numbers rows 1, 2, 3 in the order you ask for. With `partition by day`, the numbering starts again each day.
+  **Seen in:** `rank` in `mart_top_spikes.sql`.
+
+- **`qualify`** — a filter on the result of a window function. `where` can't do that, because it runs before window functions are worked out.
+  **Seen in:** `mart_top_spikes.sql` and `complete_days` in `fct_article_spikes.sql`.
+  **Read more:** [DuckDB: qualify](https://duckdb.org/docs/stable/sql/query_syntax/qualify)
+
+- **Namespace** — the part before the colon in titles such as `Special:Search`, which marks pages that aren't articles. Some real titles contain a colon too, so only known namespaces are left out.
+  **Seen in:** `mart_top_spikes.sql`.
+  **Read more:** [Wikipedia: namespaces](https://en.wikipedia.org/wiki/Wikipedia:Namespace)

@@ -37,5 +37,5 @@ Turning a huge raw file into a small table.
   **Read more:** [Python: open](https://docs.python.org/3/library/functions.html#open)
 
 - **Temporary directory** — a folder that deletes itself when its `with` block ends, even after an error. It suits large working files nobody needs afterwards.
-  **Seen in:** `main` in `clean.py`.
+  **Seen in:** `clean_day` in `clean.py`.
   **Read more:** [Python: tempfile](https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory)

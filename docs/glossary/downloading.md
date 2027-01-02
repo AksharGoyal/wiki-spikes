@@ -25,10 +25,6 @@ Getting one large file from Wikimedia without filling memory or trusting half a 
   **Seen in:** `download_day` in `fetch.py`.
   **Read more:** [Python: Path.replace](https://docs.python.org/3/library/pathlib.html#pathlib.Path.replace)
 
-- **`time.perf_counter()`** — a clock made for measuring how long something takes. Only the difference between two readings means anything.
-  **Seen in:** `main` in `fetch.py`.
-  **Read more:** [Python: perf_counter](https://docs.python.org/3/library/time.html#time.perf_counter)
-
 - **Workflow input** — a value typed in when starting a GitHub Actions workflow by hand. Pass it to the shell through an environment variable, so its text can't be run as a command.
   **Seen in:** the `days` input in `daily.yml`.
   **Read more:** [GitHub: secure use](https://docs.github.com/en/actions/reference/security/secure-use)
