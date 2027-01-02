@@ -1,4 +1,5 @@
--- The 10 biggest spikes of each day, ready for the chart.
+-- The 10 biggest spikes of each day by ratio and by extra views, ready for the chart.
+-- An article in both top 10s has one row, with both ranks.
 with articles as (
     select *
     from {{ ref('fct_article_spikes') }}
@@ -14,10 +15,12 @@ with articles as (
 select
     day,
     row_number() over (partition by day order by ratio desc, views desc) as rank,
+    row_number() over (partition by day order by extra_views desc, views desc) as extra_rank,
     title,
     views,
     baseline,
-    ratio
+    ratio,
+    extra_views
 from articles
-qualify rank <= 10
+qualify rank <= 10 or extra_rank <= 10
 order by day, rank
