@@ -31,8 +31,8 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 | Table | One row per |
 |---|---|
 | `stg_daily_views` | article per day |
-| `fct_article_spikes` | article per day, with baseline, ratio and extra views |
-| `mart_top_spikes` | the 10 biggest spikes per day by ratio and by extra views, minimum 10,000 views |
+| `fct_article_spikes` | article per day, with baseline and ratio |
+| `mart_top_spikes` | the 10 biggest spikes per day by ratio, minimum 10,000 views |
 
 ## Validation
 
@@ -50,7 +50,7 @@ Daily at 07:00 UTC on GitHub Actions. Each run also fills any missing day from t
 
 ## Chart
 
-The newest day's 10 biggest spikes as bars, ranked by ratio or by extra views, with a 32-day line and Wikipedia's summary for the selected article.
+The newest day's 10 biggest spikes as bars, ranked by ratio, with a 32-day line and Wikipedia's summary for the selected article.
 
 A small, documented exclusion list removes adult pages and non-articles such as `Main_Page`.
 

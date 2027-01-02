@@ -40,6 +40,5 @@ select
     title,
     views,
     baseline,
-    views / baseline as ratio,
-    views - baseline as extra_views
+    views / baseline as ratio
 from baselines
